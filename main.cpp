@@ -48,6 +48,7 @@ int select_item(list<CartItem> cart);
 
 //42
 void checkout(list<CartItem> &cart, stack<Order> &orders);
+void view_order_history(stack<Order> orders);
 
 
 
@@ -120,7 +121,7 @@ int main() {
         }
 
         else if(choice == 8){
-            cout << "Coming soon" << endl;
+            view_order_history(orders);
         }
 
         // display cart - first I need to see what is in the cart after adding
@@ -400,3 +401,16 @@ void checkout(list<CartItem> &cart, stack<Order> &orders){
     cout << "Order number: " << order.number << endl;
     cout << "Order total: $" << fixed << setprecision(2) << order.total << endl;
 }
+
+// display completed orders
+void view_order_history(stack<Order> orders){
+
+    if (orders.empty()){
+        cout << "No orders yet" << endl;
+        return;
+    }
+
+    cout << "Number of orders: " << orders.size() << endl;
+
+}
+
