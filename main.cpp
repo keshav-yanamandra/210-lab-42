@@ -383,4 +383,20 @@ void checkout(list<CartItem> &cart, stack<Order> &orders){
     //need to implement checkout - add the order to stack
     cout << "orders for checkout: " << orders.size() << endl;
 
+    //create an order from the cart
+    Order order;
+    order.number = (int)orders.size() + 1;
+    order.total = 0;
+    order.items = cart;
+
+    //total for the order
+    for (list<CartItem>::iterator it = cart.begin(); it != cart.end(); it++){
+        double price = it->product.price * it->quantity;
+        order.total = order.total + price;
+    }
+    //order to stack
+    orders.push(order);
+
+    cout << "Order number: " << order.number << endl;
+    cout << "Order total: $" << fixed << setprecision(2) << order.total << endl;
 }
