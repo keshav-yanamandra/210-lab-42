@@ -9,6 +9,8 @@
 #include <iomanip>
 #include <map>
 #include <list>
+//lab 42 including stack
+#include <stack>
 
 
 using namespace std;
@@ -28,6 +30,13 @@ struct CartItem {
     int quantity;
 };
 
+//order struct for order history
+struct Order {
+    int number;
+    double total;
+    list<CartItem> items;
+};
+
 void menu();
 void browse_products(vector<Product> products);
 void browse_by_category(map<string, vector<Product>> &categories);
@@ -44,6 +53,8 @@ int main() {
     map<string, vector<Product>> categories;
     //for the cart
     list<CartItem> cart;
+    //for completed orders and order history
+    stack<Order> orders;
 
     ifstream fin("products.txt");
 
@@ -71,6 +82,7 @@ int main() {
     cout << "Products loaded: " << products.size() << endl;
 
     cout << "Categories: " << categories.size() << endl;
+    cout << "Orders: " << orders.size() << endl;
 
     int choice = 0;
 
