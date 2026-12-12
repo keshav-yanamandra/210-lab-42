@@ -95,8 +95,20 @@ int main() {
     while (choice != 9) {
         menu();
 
-        if (!(cin >> choice)){
-            break;
+        // if (!(cin >> choice)){
+        //     break;
+        // }
+        //input validation...
+        while (!(cin >> choice) || choice < 1 || choice > 9){
+            if (cin.eof()){
+                return 0;
+            }
+
+            cin.clear();
+            cin.ignore(1000, '\n');
+
+            cout << "Invalid choice. Try again." << endl;
+            cout << "Enter choice: ";
         }
 
         // browse all products
