@@ -410,7 +410,15 @@ void view_order_history(stack<Order> orders){
         return;
     }
 
-    cout << "Number of orders: " << orders.size() << endl;
+    // display starting with the most recent
+    while (!orders.empty()){
+        Order o = orders.top();
 
+        cout << endl;
+        cout << "Order number: " << o.number << endl;
+        cout << "Order total: $" << fixed << setprecision(2) << o.total << endl;
+
+        orders.pop();
+    }
 }
 
