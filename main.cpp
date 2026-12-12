@@ -46,6 +46,10 @@ void change_quantity(list<CartItem> &cart);
 void remove_from_cart(list<CartItem> &cart);
 int select_item(list<CartItem> cart);
 
+//42
+void checkout(list<CartItem> &cart, stack<Order> &orders);
+
+
 
 int main() {
 
@@ -110,7 +114,12 @@ int main() {
             add_to_cart(products, cart);
         }
 
-        else if(choice == 7 || choice == 8){
+        // checkout
+        else if(choice == 7){
+            checkout(cart, orders);
+        }
+
+        else if(choice == 8){
             cout << "Coming soon" << endl;
         }
 
@@ -361,4 +370,17 @@ int select_item(list<CartItem> cart){
     }
 
     return choice;
+}
+
+// checkout and create an order
+void checkout(list<CartItem> &cart, stack<Order> &orders){
+
+    if (cart.empty()){
+        cout << "Cart is empty" << endl;
+        return;
+    }
+
+    //need to implement checkout - add the order to stack
+    cout << "orders for checkout: " << orders.size() << endl;
+
 }
