@@ -380,8 +380,6 @@ void checkout(list<CartItem> &cart, stack<Order> &orders){
         return;
     }
 
-    //need to implement checkout - add the order to stack
-    cout << "orders for checkout: " << orders.size() << endl;
 
     //create an order from the cart
     Order order;
@@ -396,6 +394,8 @@ void checkout(list<CartItem> &cart, stack<Order> &orders){
     }
     //order to stack
     orders.push(order);
+    //I was not clearing the cart and the items were in the cart even after checkout so cart had old items always
+    cart.clear();
 
     cout << "Order number: " << order.number << endl;
     cout << "Order total: $" << fixed << setprecision(2) << order.total << endl;
