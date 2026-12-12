@@ -418,6 +418,12 @@ void view_order_history(stack<Order> orders){
         cout << "Order number: " << o.number << endl;
         cout << "Order total: $" << fixed << setprecision(2) << o.total << endl;
 
+        //display items purchased in this order
+        for (list<CartItem>::iterator it = o.items.begin(); it != o.items.end(); it++){
+            cout << it->product.name << endl;
+            cout << "Quantity: " << it->quantity << endl;
+        }
+
         orders.pop();
     }
 }
